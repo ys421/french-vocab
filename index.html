@@ -98,6 +98,8 @@
   #toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #111827; color: #fff;
            padding: 9px 14px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
   #toast.show { opacity: .93; }
+  .vg { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 4px; }
+  .vg1 { background: #dbeafe; color: #1d4ed8; } .vg2 { background: #dcfce7; color: #15803d; } .vg3 { background: #fee2e2; color: #b91c1c; }
 </style>
 </head>
 <body>
@@ -187,7 +189,7 @@ function renderList() {
   $("view").innerHTML = topBar() + `<main>
     <div class="opts"><button class="chip ${S.starOnly ? "on" : ""}" data-opt="starOnly">★ 표시한 단어만</button><span class="muted" style="align-self:center">${ws.length}개 · 탭하면 자세히</span></div>
     ${ws.length ? ws.map(w => `<div class="row" data-row="${w.id}">
-      <div class="row-h"><div class="w"><span class="fr g-${esc(w.gender)}">${esc(w.fr)}</span>${stars.has(w.id) ? ` <span class="star">★</span>` : ""}
+      <div class="row-h"><div class="w"><span class="fr g-${esc(w.gender)}">${esc(w.fr)}</span>${w.verb_group ? `<span class="vg vg${w.verb_group}">${w.verb_group}군</span>` : ""}${stars.has(w.id) ? ` <span class="star">★</span>` : ""}
         <div class="mean">${esc(w.ko)} · ${esc(w.en)}</div></div>
         <button class="snd" data-play="${w.id}">🔊</button></div>
       <div class="more">${w.ipa ? `<div class="ipa">/${esc(w.ipa)}/</div>` : ""}${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}
@@ -210,7 +212,7 @@ function renderCards(autoplay) {
     ? `<span class="fr g-${esc(w.gender)}">${esc(w.fr)}</span>`
     : `<div class="big">${esc(w.ko)}</div><div class="muted" style="font-size:16px;margin-top:6px">${esc(w.en)}</div>`;
   const back = !w ? "" : `<div class="back">
-      <div style="display:flex;align-items:center;gap:10px"><span class="fr g-${esc(w.gender)}" style="flex:1">${esc(w.fr)}</span><button class="snd" data-play="${w.id}">🔊</button></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="flex:1"><span class="fr g-${esc(w.gender)}">${esc(w.fr)}</span>${w.verb_group ? `<span class="vg vg${w.verb_group}">${w.verb_group}군</span>` : ""}</span><button class="snd" data-play="${w.id}">🔊</button></div>
       ${w.ipa ? `<div class="ipa">/${esc(w.ipa)}/</div>` : ""}
       <div class="mean">${esc(w.ko)} <span class="muted" style="font-size:15px">· ${esc(w.en)}</span></div>
       ${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}
