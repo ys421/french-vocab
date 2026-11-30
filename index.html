@@ -303,6 +303,9 @@ const ARTS = /^(le|la|les|un|une|des|l')\s*/;
 function checkFr(ans, w) {
   const a = normFr(ans), target = normFr(w.fr), bag = s => s.split(" ").sort().join(" ");
   if (!a) return { ok: false, kind: "empty" };
+  const alts = (w.alts || []).map(normFr);   // e.g. "il / elle est" accepts "il est" or "elle est"
+  if (alts.includes(a)) return { ok: true };
+  if (alts.some(x => deacc(x) === deacc(a))) return { ok: false, kind: "accent", msg: "악상(é, è, ç …)이 틀렸어요" };
   if (a === target || (w.fr.includes("/") && bag(a) === bag(target))) return { ok: true };
   if (deacc(a) === deacc(target) || (w.fr.includes("/") && bag(deacc(a)) === bag(deacc(target)))) return { ok: false, kind: "accent", msg: "악상(é, è, ç …)이 틀렸어요" };
   if (ARTS.test(target) && a === target.replace(ARTS, "")) return { ok: false, kind: "article", msg: "관사(le/la/l'…)까지 써야 해요" };
